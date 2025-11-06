@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://v7qji2ouqis3"]
+
+[ext_resource type="PackedScene" uid="uid://bqfogjkqoi07d" path="res://Scenes/block.tscn" id="1_jruki"]
+[ext_resource type="PackedScene" uid="uid://0b80i2rrwvf0" path="res://Scenes/kub.tscn" id="2_788tj"]
+
+[node name="SBlock" instance=ExtResource("1_jruki")]
+
+[node name="Kub1" parent="Kubs" index="0" instance=ExtResource("2_788tj")]
+modulate = Color(0.214814, 0.5019553, 0.08831117, 1)
+position = Vector2(32, -32)
+
+[node name="Kub2" parent="Kubs" index="1" instance=ExtResource("2_788tj")]
+modulate = Color(0.214814, 0.5019553, 0.08831117, 1)
+position = Vector2(0, -32)
+
+[node name="Kub3" parent="Kubs" index="2" instance=ExtResource("2_788tj")]
+modulate = Color(0.214814, 0.5019553, 0.08831117, 1)
+
+[node name="Kub4" parent="Kubs" index="3" instance=ExtResource("2_788tj")]
+modulate = Color(0.214814, 0.5019553, 0.08831117, 1)
+position = Vector2(-32, 0)

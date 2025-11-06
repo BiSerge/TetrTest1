@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://137tmwnckdgu"]
+
+[ext_resource type="Script" uid="uid://d0qvg3ncjpsqu" path="res://Scenes/l_block.gd" id="1_3yqlm"]
+[ext_resource type="PackedScene" uid="uid://0b80i2rrwvf0" path="res://Scenes/kub.tscn" id="1_yy3q7"]
+
+[node name="LBlock" type="Node2D"]
+script = ExtResource("1_3yqlm")
+
+[node name="Kub1" parent="." instance=ExtResource("1_yy3q7")]
+modulate = Color(0.22390705, 1.405418e-05, 0.91001153, 1)
+position = Vector2(0, -32)
+
+[node name="Kub2" parent="." instance=ExtResource("1_yy3q7")]
+modulate = Color(0.22390705, 1.405418e-05, 0.91001153, 1)
+
+[node name="Kub3" parent="." instance=ExtResource("1_yy3q7")]
+modulate = Color(0.22390705, 1.405418e-05, 0.91001153, 1)
+position = Vector2(0, 32)
+
+[node name="Kub4" parent="." instance=ExtResource("1_yy3q7")]
+modulate = Color(0.22390705, 1.405418e-05, 0.91001153, 1)
+position = Vector2(32, 32)

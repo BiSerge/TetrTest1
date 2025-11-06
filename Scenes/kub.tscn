@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://0b80i2rrwvf0"]
+
+[ext_resource type="Texture2D" uid="uid://c44tw2iriquy8" path="res://Images/block.png" id="1_exwnv"]
+[ext_resource type="Script" uid="uid://d8xeq4sb2op1" path="res://Scenes/kub.gd" id="1_tx7ba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tx7ba"]
+
+[node name="Kub" type="Node2D"]
+script = ExtResource("1_tx7ba")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(1.6000011, 1.6000011)
+shape = SubResource("RectangleShape2D_tx7ba")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_exwnv")

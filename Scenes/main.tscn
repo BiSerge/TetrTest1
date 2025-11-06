@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpchwdbl6v24g"]
+
+[ext_resource type="Script" uid="uid://cuehuouf8b8xk" path="res://Scenes/main.gd" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://c44tw2iriquy8" path="res://Images/block.png" id="2_bo1nx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
+size = Vector2(20, 18.974304)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bo1nx"]
+size = Vector2(855, 32)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jjgbg")
+
+[node name="Spawner" type="Node2D" parent="."]
+position = Vector2(231, 64)
+
+[node name="BlockMain" type="Node2D" parent="."]
+
+[node name="KubsMain" type="Node2D" parent="."]
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Floor" type="Area2D" parent="Walls"]
+position = Vector2(223, 864)
+collision_layer = 4
+collision_mask = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Floor"]
+scale = Vector2(14, 1)
+texture = ExtResource("2_bo1nx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Floor"]
+position = Vector2(0, 0.8000488)
+scale = Vector2(22.48, 1.560005)
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="Wall" type="Area2D" parent="Walls"]
+position = Vector2(14, 423)
+rotation = -1.5707964
+collision_layer = 4
+collision_mask = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Wall"]
+scale = Vector2(26.760002, 1)
+texture = ExtResource("2_bo1nx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall"]
+position = Vector2(-0.5, -1.9073486e-06)
+shape = SubResource("RectangleShape2D_bo1nx")
+
+[node name="Wall2" type="Area2D" parent="Walls"]
+position = Vector2(433, 423)
+rotation = -1.5707964
+collision_layer = 4
+collision_mask = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="Walls/Wall2"]
+scale = Vector2(26.760002, 1)
+texture = ExtResource("2_bo1nx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2"]
+position = Vector2(-0.5, -1.9073486e-06)
+shape = SubResource("RectangleShape2D_bo1nx")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="ButNew" type="Button" parent="Hud"]
+offset_left = 365.0
+offset_top = 484.0
+offset_right = 408.0
+offset_bottom = 515.0
+text = "New"
+
+[node name="ButStop" type="Button" parent="Hud"]
+offset_left = 366.0
+offset_top = 527.0
+offset_right = 409.0
+offset_bottom = 558.0
+text = "Stop"
+
+[node name="Label" type="Label" parent="Hud"]
+offset_left = 315.0
+offset_top = 449.0
+offset_right = 355.0
+offset_bottom = 472.0
+text = "test"
+
+[connection signal="pressed" from="Hud/ButNew" to="." method="_on_but_new_pressed"]
+[connection signal="pressed" from="Hud/ButStop" to="." method="_on_button_2_pressed"]
