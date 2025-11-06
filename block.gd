@@ -30,14 +30,16 @@ func fall()->void:
 
 
 func _process(_delta):
-	if Input.is_action_just_pressed("ui_up"):
-		_rotate_left()
-	if Input.is_action_just_pressed("ui_left"):
-		_move_left()
-	if Input.is_action_just_pressed("ui_right"):
-		_move_right()
-	if Input.is_action_just_pressed("ui_down"):
-		_move_dawn()
+	pass
+	#if Input.is_action_just_pressed("ui_up"):
+		#_rotate_left()
+	#if Input.is_action_just_pressed("ui_left"):
+		#_move_left()
+	#if Input.is_action_just_pressed("ui_right"):
+		#_move_right()
+	#if Input.is_action_just_pressed("ui_down"):
+		#_move_dawn()
+	
 	#if Input.is_action_just_released("ui_down"):
 		#_move_dawn_stop()
 	#if Input.is_action_just_pressed("ui_cancel"):
@@ -48,6 +50,15 @@ func _physics_process(delta):
 	if can_move:
 		for kub: Kub in $Kubs.get_children():
 			check_collision(kub.global_position, kub.global_position + step * falling_direction)
+	
+	if Input.is_action_just_pressed("ui_up"):
+		_rotate_left()
+	if Input.is_action_just_pressed("ui_left"):
+		_move_left()
+	if Input.is_action_just_pressed("ui_right"):
+		_move_right()
+	if Input.is_action_just_pressed("ui_down"):
+		_move_dawn()
 
 
 func check_collision(start_position: Vector2, end_position: Vector2) -> void:
@@ -56,19 +67,23 @@ func check_collision(start_position: Vector2, end_position: Vector2) -> void:
 	query.collide_with_areas = true
 	var result = space_state.intersect_ray(query)
 	if result:
-		if result.collider.name == 'Floor':
-			var hit_object = result.collider.name  # получаем узел-коллайдер
-			#var object_name = hit_object.name  # получаем имя узла
-			print("Пересечение с объектом: ", hit_object)
-			#print("Пересечение с объектом: ", object_name) 
-			
-			can_move = false
-			$Timer.stop()
-			on_stop_falling.emit()
-		else:
-			pass
+		can_move = false
+		$Timer.stop()
+		on_stop_falling.emit()
 	else:
 		can_move = true
+
+
+func check_collision_key() -> bool:
+	for kub: Kub in $Kubs.get_children():
+		#check_collision(kub.global_position, kub.global_position + step * falling_direction)
+		var query = PhysicsRayQueryParameters2D.create(kub.global_position, kub.global_position + step * falling_direction)
+		query.exclude = exclude_list
+		query.collide_with_areas = true
+		var result = space_state.intersect_ray(query)
+		if result:
+			return true
+	return false
 
 
 func _rotate_left() -> void:
@@ -79,12 +94,16 @@ func _rotate_left() -> void:
 
 func _move_left() -> void:
 	global_position += step * Vector2.LEFT
+	if check_collision_key():
+		global_position -= step * Vector2.LEFT
 	#if hit_limits():
 		#_move_right()
 
 
 func _move_right() -> void:
 	global_position += step * Vector2.RIGHT
+	if check_collision_key():
+		global_position -= step * Vector2.RIGHT
 	#if hit_limits():
 		#_move_left()
 
