@@ -56,9 +56,19 @@ func check_collision(start_position: Vector2, end_position: Vector2) -> void:
 	query.collide_with_areas = true
 	var result = space_state.intersect_ray(query)
 	if result:
-		can_move = false
-		$Timer.stop()
-		on_stop_falling.emit()
+		if result.collider.name == 'Floor':
+			var hit_object = result.collider.name  # получаем узел-коллайдер
+			#var object_name = hit_object.name  # получаем имя узла
+			print("Пересечение с объектом: ", hit_object)
+			#print("Пересечение с объектом: ", object_name) 
+			
+			can_move = false
+			$Timer.stop()
+			on_stop_falling.emit()
+		else:
+			pass
+	else:
+		can_move = true
 
 
 func _rotate_left() -> void:
